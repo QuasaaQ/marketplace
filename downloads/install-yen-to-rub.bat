@@ -5,7 +5,7 @@ title Install yen-to-rub for Chrome and Yandex Browser
 echo ============================================================
 echo   Extension installer
 echo   Package : yen-to-rub
-echo   Version : 1.8
+echo   Version : 1.9
 echo   ID      : cdoacknmgmgemgkhjemnlcmebofaldnb
 echo ============================================================
 echo.
@@ -24,7 +24,7 @@ echo.
 pause
 
 set "PKG=yen-to-rub"
-set "VER=1.8"
+set "VER=1.9"
 set "ID=cdoacknmgmgemgkhjemnlcmebofaldnb"
 set "CRX_DIR=%LOCALAPPDATA%\Q.Marketplace"
 set "CRX_FILE=%CRX_DIR%\%PKG%.crx"
