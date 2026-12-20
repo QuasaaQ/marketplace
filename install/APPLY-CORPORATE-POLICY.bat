@@ -11,7 +11,7 @@ if errorlevel 1 (
 )
 
 set "QMPOL=%TEMP%\q-marketplace-extension-settings.json"
-> "%QMPOL%" echo {"fdopdiehcmjhmgmeojageodobmmphngh":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-motivac-update.xml","override_update_url":true},"ckmfnfafacifdnkhijaidbbknlneogdj":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-motivac-grey-update.xml","override_update_url":true},"menapjdenagdpanhbnbpgmhodpbkpmao":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-oplat-grey-update.xml","override_update_url":true},"eglhcjgniigdanednhkaiakkjcpodkfg":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-oplat-update.xml","override_update_url":true},"pppnogmdbdgepnaeoodklllnianapeeb":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/ozon-wb-helper-update.xml","override_update_url":true},"cdoacknmgmgemgkhjemnlcmebofaldnb":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/yen-to-rub-update.xml","override_update_url":true},"aafcbgdepfbaicngmbeknofmllehbmmk":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/q-proxy-update.xml","override_update_url":true}}
+> "%QMPOL%" echo {"fdopdiehcmjhmgmeojageodobmmphngh":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-motivac-update.xml","override_update_url":true},"ckmfnfafacifdnkhijaidbbknlneogdj":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-motivac-grey-update.xml","override_update_url":true},"menapjdenagdpanhbnbpgmhodpbkpmao":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-oplat-grey-update.xml","override_update_url":true},"eglhcjgniigdanednhkaiakkjcpodkfg":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/a-oplat-update.xml","override_update_url":true},"pppnogmdbdgepnaeoodklllnianapeeb":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/ozon-wb-helper-update.xml","override_update_url":true},"cdoacknmgmgemgkhjemnlcmebofaldnb":{"installation_mode":"force_installed","update_url":"https://quasaaq.github.io/marketplace/downloads/yen-to-rub-update.xml","override_update_url":true}}
 echo [1/4] Writing ExtensionSettings (force_installed, managed PC)...
 powershell -NoProfile -ExecutionPolicy Bypass -Command "foreach($r in @('HKLM:\SOFTWARE\Policies\YandexBrowser','HKLM:\SOFTWARE\Policies\Google\Chrome','HKLM:\SOFTWARE\Policies\Chromium','HKLM:\SOFTWARE\WOW6432Node\Policies\YandexBrowser','HKLM:\SOFTWARE\WOW6432Node\Policies\Google\Chrome','HKLM:\SOFTWARE\WOW6432Node\Policies\Chromium')){ if(-not(Test-Path -LiteralPath $r)){ New-Item -Path $r -Force | Out-Null }; New-ItemProperty -Path $r -Name 'ExtensionSettings' -Value (Get-Content -Raw -LiteralPath $env:QMPOL) -PropertyType String -Force | Out-Null; Write-Host ('  policy: ' + $r) }"
 if errorlevel 1 goto fail
@@ -36,8 +36,7 @@ for %%R in ("HKEY_LOCAL_MACHINE\SOFTWARE\Policies\YandexBrowser" "HKEY_LOCAL_MAC
   reg add "%%~R\ExtensionInstallAllowlist" /v 4 /t REG_SZ /d "eglhcjgniigdanednhkaiakkjcpodkfg" /f >nul
   reg add "%%~R\ExtensionInstallAllowlist" /v 5 /t REG_SZ /d "pppnogmdbdgepnaeoodklllnianapeeb" /f >nul
   reg add "%%~R\ExtensionInstallAllowlist" /v 6 /t REG_SZ /d "cdoacknmgmgemgkhjemnlcmebofaldnb" /f >nul
-  reg add "%%~R\ExtensionInstallAllowlist" /v 7 /t REG_SZ /d "aafcbgdepfbaicngmbeknofmllehbmmk" /f >nul
-  reg add "%%~R\ExtensionInstallAllowlist" /v 8 /t REG_SZ /d "fkgkibajhfbepljeaefdnfnegdcjomkh" /f >nul
+  reg add "%%~R\ExtensionInstallAllowlist" /v 7 /t REG_SZ /d "fkgkibajhfbepljeaefdnfnegdcjomkh" /f >nul
 )
 for %%R in ("HKEY_CURRENT_USER\SOFTWARE\Policies\YandexBrowser" "HKEY_CURRENT_USER\SOFTWARE\Policies\Google\Chrome" "HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium") do (
   reg delete "%%~R" /v ExtensionManifestV2Availability /f >nul 2>&1
@@ -48,7 +47,7 @@ for %%R in ("HKEY_CURRENT_USER\SOFTWARE\Policies\YandexBrowser" "HKEY_CURRENT_US
 )
 
 echo [4/4] Removing the legacy external crx registration...
-for %%I in (fdopdiehcmjhmgmeojageodobmmphngh ckmfnfafacifdnkhijaidbbknlneogdj menapjdenagdpanhbnbpgmhodpbkpmao eglhcjgniigdanednhkaiakkjcpodkfg pppnogmdbdgepnaeoodklllnianapeeb cdoacknmgmgemgkhjemnlcmebofaldnb aafcbgdepfbaicngmbeknofmllehbmmk fkgkibajhfbepljeaefdnfnegdcjomkh) do (
+for %%I in (fdopdiehcmjhmgmeojageodobmmphngh ckmfnfafacifdnkhijaidbbknlneogdj menapjdenagdpanhbnbpgmhodpbkpmao eglhcjgniigdanednhkaiakkjcpodkfg pppnogmdbdgepnaeoodklllnianapeeb cdoacknmgmgemgkhjemnlcmebofaldnb fkgkibajhfbepljeaefdnfnegdcjomkh) do (
   reg delete "HKCU\Software\Yandex\YandexBrowser\Extensions\%%I" /f >nul 2>&1
   reg delete "HKCU\Software\Google\Chrome\Extensions\%%I" /f >nul 2>&1
   reg delete "HKCU\Software\Chromium\Extensions\%%I" /f >nul 2>&1
