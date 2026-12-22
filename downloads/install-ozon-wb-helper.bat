@@ -5,7 +5,7 @@ title Install ozon-wb-helper for Chrome and Yandex Browser
 echo ============================================================
 echo   Extension installer
 echo   Package : ozon-wb-helper
-echo   Version : 3.1
+echo   Version : 3.2
 echo   ID      : pppnogmdbdgepnaeoodklllnianapeeb
 echo ============================================================
 echo.
@@ -24,7 +24,7 @@ echo.
 pause
 
 set "PKG=ozon-wb-helper"
-set "VER=3.1"
+set "VER=3.2"
 set "ID=pppnogmdbdgepnaeoodklllnianapeeb"
 set "CRX_DIR=%LOCALAPPDATA%\Q.Marketplace"
 set "CRX_FILE=%CRX_DIR%\%PKG%.crx"
