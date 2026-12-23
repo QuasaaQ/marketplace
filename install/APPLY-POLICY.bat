@@ -31,8 +31,8 @@ for %%R in ("HKEY_LOCAL_MACHINE\SOFTWARE\Policies\YandexBrowser" "HKEY_LOCAL_MAC
   reg add "%%~R\ExtensionInstallAllowlist" /v 2 /t REG_SZ /d "ckmfnfafacifdnkhijaidbbknlneogdj" /f >nul
   reg add "%%~R\ExtensionInstallAllowlist" /v 3 /t REG_SZ /d "menapjdenagdpanhbnbpgmhodpbkpmao" /f >nul
   reg add "%%~R\ExtensionInstallAllowlist" /v 4 /t REG_SZ /d "eglhcjgniigdanednhkaiakkjcpodkfg" /f >nul
-  reg add "%%~R\ExtensionInstallAllowlist" /v 5 /t REG_SZ /d "pppnogmdbdgepnaeoodklllnianapeeb" /f >nul
-  reg add "%%~R\ExtensionInstallAllowlist" /v 6 /t REG_SZ /d "cdoacknmgmgemgkhjemnlcmebofaldnb" /f >nul
+  reg add "%%~R\ExtensionInstallAllowlist" /v 5 /t REG_SZ /d "cdoacknmgmgemgkhjemnlcmebofaldnb" /f >nul
+  reg add "%%~R\ExtensionInstallAllowlist" /v 6 /t REG_SZ /d "pppnogmdbdgepnaeoodklllnianapeeb" /f >nul
   reg add "%%~R\ExtensionInstallAllowlist" /v 7 /t REG_SZ /d "fkgkibajhfbepljeaefdnfnegdcjomkh" /f >nul
 )
 for %%R in ("HKEY_CURRENT_USER\SOFTWARE\Policies\YandexBrowser" "HKEY_CURRENT_USER\SOFTWARE\Policies\Google\Chrome" "HKEY_CURRENT_USER\SOFTWARE\Policies\Chromium") do (
@@ -44,7 +44,7 @@ for %%R in ("HKEY_CURRENT_USER\SOFTWARE\Policies\YandexBrowser" "HKEY_CURRENT_US
 )
 
 echo [4/4] Removing the legacy external crx registration...
-for %%I in (fdopdiehcmjhmgmeojageodobmmphngh ckmfnfafacifdnkhijaidbbknlneogdj menapjdenagdpanhbnbpgmhodpbkpmao eglhcjgniigdanednhkaiakkjcpodkfg pppnogmdbdgepnaeoodklllnianapeeb cdoacknmgmgemgkhjemnlcmebofaldnb fkgkibajhfbepljeaefdnfnegdcjomkh) do (
+for %%I in (fdopdiehcmjhmgmeojageodobmmphngh ckmfnfafacifdnkhijaidbbknlneogdj menapjdenagdpanhbnbpgmhodpbkpmao eglhcjgniigdanednhkaiakkjcpodkfg cdoacknmgmgemgkhjemnlcmebofaldnb pppnogmdbdgepnaeoodklllnianapeeb fkgkibajhfbepljeaefdnfnegdcjomkh) do (
   reg delete "HKCU\Software\Yandex\YandexBrowser\Extensions\%%I" /f >nul 2>&1
   reg delete "HKCU\Software\Google\Chrome\Extensions\%%I" /f >nul 2>&1
   reg delete "HKCU\Software\Chromium\Extensions\%%I" /f >nul 2>&1
